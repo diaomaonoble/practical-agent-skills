@@ -1,0 +1,39 @@
+# 给 AI 的精准接手提示词（PROMPTS_FOR_AI）
+
+> 适用对象：Claude Code、Antigravity、Hermes、Cursor、Codex 等 AI Agent。
+
+---
+
+## 场景一：一键把全部（或指定）实战技能装到我的 AI 技能库
+
+```text
+请帮我安装开源技能合集 practical-agent-skills：
+- 仓库地址：https://github.com/diaomaonoble/practical-agent-skills
+
+请执行以下操作：
+1. 克隆仓库并浏览 `README.md` 里的 7 套技能目录。
+2. 把我需要的技能（默认全部 7 套，或只装我指定的几个）复制到当前 AI 的 skills 目录中，保留完整的 `SKILL.md` 与 `scripts/` 子目录。
+3. 对每个技能里的 Python 脚本跑一次 `python -m py_compile` 确认语法正常，并告诉我每个技能在什么场景下会自动触发。
+```
+
+---
+
+## 场景二：发布我自己的开源包之前，用 `skill-packaging` 跑零泄露隐私审计
+
+```text
+请加载 `practical-agent-skills` 中的 `skill-packaging` 技能，对我准备分享的目录 `<填目录路径>` 执行发前安全与可移植性审计：
+1. 检查并清除所有本机绝对路径（注意用 `(?<![A-Za-z0-9_])[A-Z]:[\/]` 避免误报 `https://`）、真实姓名、邮箱、Cookie、Token、API Key、临时 `work/` 缓存。
+2. 在独立干净的临时目录跑一遍脚本语法检查与最小测试，确认脱离原机器仍可正常运行。
+3. 给我一份明确的 0 命中审计清单后，我再决定是否发布。
+```
+
+---
+
+## 场景三：用 `engineering-cybernetics-ops` 跑一个大型多波次自动化任务
+
+```text
+接下来这个批量采集/批量处理任务数据量很大，请严格加载 `practical-agent-skills` 里的 `engineering-cybernetics-ops` 技能：
+1. 先切分目标清单并建立可续跑的状态文件（记录 X/Y 进度）。
+2. 每个子任务结束后必须跑真实脚本探针（`verify_leaf.py` 思路）核验内容完整性，不能口头宣称完成。
+3. 对降级/缺损项自动隔离重跑，直到全局验收 0 缺失、0 损坏再向我收尾汇报。
+```
