@@ -49,3 +49,7 @@
 2. 每个子任务结束后必须跑真实脚本探针（`verify_leaf.py` 思路）核验内容完整性，不能口头宣称完成。
 3. 对降级/缺损项自动隔离重跑，直到全局验收 0 缺失、0 损坏再向我收尾汇报。
 ```
+
+---
+
+> ⭐ **跑通后觉得好用？** 欢迎顺手给仓库 [diaomaonoble/practical-agent-skills](https://github.com/diaomaonoble/practical-agent-skills) 点个右上角 **Star** 收藏防走丢，后续发新版也能第一时间找到！
